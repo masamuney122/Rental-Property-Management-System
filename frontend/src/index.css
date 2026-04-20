@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --color-airbnb: #FF5A5F;
+  --color-airbnb-light: #FFF0F0;
+  --color-airbnb-border: #FFAAAD;
+  --color-booking: #003B95;
+  --color-booking-light: #E8F0FE;
+  --color-booking-border: #7FAADB;
+  --color-direct: #16A34A;
+  --color-direct-light: #ECFDF5;
+  --color-direct-border: #86EFAC;
+  --color-vrbo: #5B21B6;
+  --color-vrbo-light: #F3E8FF;
+  --color-vrbo-border: #C4B5FD;
+  --color-expedia: #FBBF24;
+  --color-expedia-light: #FFFBEB;
+  --color-expedia-border: #FDE68A;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #F8FAFC;
+  color: #1E293B;
+}
+
+.timeline-scroll::-webkit-scrollbar {
+  height: 10px;
+  width: 10px;
+}
+.timeline-scroll::-webkit-scrollbar-track {
+  background: #F1F5F9;
+  border-radius: 5px;
+}
+.timeline-scroll::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 5px;
+}
+.timeline-scroll::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+.reservation-block {
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.reservation-block:hover {
+  z-index: 20 !important;
+}
+
+.resize-handle {
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.reservation-block:hover .resize-handle {
+  opacity: 1;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-slide-in {
+  animation: slideIn 0.2s ease-out;
+}
+.animate-fade-in {
+  animation: fadeIn 0.15s ease-out;
+}
+.animate-scale-in {
+  animation: scaleIn 0.2s ease-out;
+}
